@@ -1,0 +1,8 @@
+# General (OS-specific)
+[Dd]esktop.ini
+.DS_Store
+*.tmp
+
+# Godot 4+ specific ignores
+.godot/
+/android/

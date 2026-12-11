@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d2pl4sj31p6ec"]
+
+[ext_resource type="Script" uid="uid://btd2datdos13i" path="res://scripts/temp.gd" id="1_wq05l"]
+[ext_resource type="Texture2D" uid="uid://cvu6f7m3cdxyb" path="res://assets/sprites/icon.svg" id="2_25ajg"]
+
+[node name="Temp" type="Node2D" unique_id=21908670]
+script = ExtResource("1_wq05l")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=246464910]
+texture = ExtResource("2_25ajg")
