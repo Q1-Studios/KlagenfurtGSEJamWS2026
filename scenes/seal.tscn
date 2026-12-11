@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://w6ywvcc6bdmu"]
+
+[ext_resource type="PackedScene" uid="uid://bxhil3c1qdm67" path="res://assets/models/seal.glb" id="1_8ksxq"]
+[ext_resource type="Texture2D" uid="uid://crawbtqtvu3yj" path="res://assets/textures/sealtext.png" id="2_kjvc3"]
+
+[sub_resource type="GDScript" id="GDScript_8ksxq"]
+resource_name = "sealspin"
+script/source = "extends Node3D
+var a = 1
+func _process(delta: float) -> void:
+	a *= 1.001
+	$seal_lowpoly.rotation.y += delta*a
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mwuln"]
+albedo_texture = ExtResource("2_kjvc3")
+
+[node name="seal" unique_id=1382790426 instance=ExtResource("1_8ksxq")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+script = SubResource("GDScript_8ksxq")
+
+[node name="seal_lowpoly" parent="." index="0" unique_id=175689678]
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_mwuln")
+
+[node name="Camera3D" type="Camera3D" parent="." index="1" unique_id=1383574777]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 30.157206)
