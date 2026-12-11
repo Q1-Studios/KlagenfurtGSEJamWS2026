@@ -46,6 +46,13 @@ player1_up={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 0,
+"axis": 1,
+"axis_value": -1.0,
+"script": null
 )]
 }
 player1_down={
@@ -66,6 +73,13 @@ player1_down={
 "unicode": 115,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 0,
+"axis": 1,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -88,6 +102,13 @@ player1_left={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 0,
+"axis": 0,
+"axis_value": -1.0,
+"script": null
 )]
 }
 player1_right={
@@ -108,6 +129,13 @@ player1_right={
 "unicode": 100,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 0,
+"axis": 0,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -130,6 +158,13 @@ player2_up={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 1,
+"axis": 1,
+"axis_value": -1.0,
+"script": null
 )]
 }
 player2_down={
@@ -150,6 +185,13 @@ player2_down={
 "unicode": 0,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 1,
+"axis": 1,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -172,6 +214,13 @@ player2_right={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 1,
+"axis": 0,
+"axis_value": 1.0,
+"script": null
 )]
 }
 player2_left={
@@ -192,6 +241,13 @@ player2_left={
 "unicode": 0,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 1,
+"axis": 0,
+"axis_value": -1.0,
 "script": null
 )]
 }
