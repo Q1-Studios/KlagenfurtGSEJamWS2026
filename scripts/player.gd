@@ -3,6 +3,8 @@ class_name Player
 
 @export var player_number: int = 1;
 
+@onready var childRayCast = $RayCast3D
+
 const SPEED = 5.0
 
 var playerId: String = str("player", player_number);
@@ -25,6 +27,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+	get_input_Interaction()
 	
 func get_input_dir() -> Vector2:
 	return Input.get_vector(
@@ -33,3 +36,10 @@ func get_input_dir() -> Vector2:
 		str(playerId, "_left"),
 		str(playerId, "_right")
 	)
+
+func get_input_Interaction() -> void:
+	if Input.is_action_pressed("interact"):
+		childRayCast.set_enabled(true)
+	else: 
+		childRayCast.set_enabled(false)
+		

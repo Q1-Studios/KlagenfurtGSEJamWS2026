@@ -27,6 +27,7 @@ shadow_enabled = true
 transform = Transform3D(0.005713596, 0.6898903, -0.72389144, 0.007343725, 0.7238548, 0.68991333, 0.9999567, -0.009257945, -0.000930551, -24.214367, 23.659521, -16.161276)
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=961772639]
+visible = false
 physics_material_override = SubResource("PhysicsMaterial_6b7ks")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=2111161401]
