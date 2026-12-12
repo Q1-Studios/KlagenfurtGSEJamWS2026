@@ -9,16 +9,16 @@ signal endurance_update(endurance: float)
 @export var active_hand: InventoryEnums.ITEMS
 
 @export_category("Movement")
-@export var movement_speed: float = 5.0
+@export var movement_speed: float = 8.0
 @export var sprint_multiplier: float = 2.0
-@export var rotation_speed: float = TAU 
+@export var rotation_speed: float = TAU * 2
+
+@export_category("Health")
+@export var base_health: float = 100.0
 @export var base_endurance: float = 100
 @export var endurance_decline: float = 20.0
 @export var endurance_increase: float = 5.0
 @export var regain_endurance_cooldown_sec: float = 1.0
-
-@export_category("Health")
-@export var base_health: float = 100.0
 
 @onready var childRayCast = $PlayerRaycast
 @onready var regain_endurance_timer: Timer = $RegainEnduranceTimer

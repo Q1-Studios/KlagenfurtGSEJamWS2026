@@ -4,7 +4,7 @@ class_name Player_Camera extends Camera3D
 @export var camera_offset: Vector3 = Vector3(10, 0, 10)
 
 @export_category("Movement")
-@export var lerp_speed: float = 0.1
+@export var lerp_speed: float = 0.5
 
 var players: Array[Player] = []
 

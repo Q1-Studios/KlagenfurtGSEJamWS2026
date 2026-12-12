@@ -9,6 +9,7 @@ radius = 1.8476563
 height = 7.4522095
 
 [node name="Player" type="CharacterBody3D" unique_id=966253049 groups=["Players"]]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 script = ExtResource("1_3vyb7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1750697013]
