@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bh75h0p0maab5"]
+
+[ext_resource type="Script" uid="uid://pxhg12arw6bf" path="res://scripts/randomPathGenerator.gd" id="1_wy4l7"]
+
+[node name="Node2D" type="Node2D" unique_id=949391831]
+script = ExtResource("1_wy4l7")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1293865056]
+position = Vector2(3824, 1375)
+zoom = Vector2(0.245, 0.245)
