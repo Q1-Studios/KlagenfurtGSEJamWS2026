@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://x4i40vjb1kl2"]
+
+[ext_resource type="Script" uid="uid://b8xj0u04ugjav" path="res://scripts/cobble.gd" id="1_6ld7e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eiqnj"]
+albedo_color = Color(0.30544624, 0.3054462, 0.3054462, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ykqaj"]
+material = SubResource("StandardMaterial3D_eiqnj")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sjs6u"]
+
+[node name="Cobble" type="Node3D" unique_id=2118480557]
+
+[node name="Cobble" type="RigidBody3D" parent="." unique_id=1373658221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6681347, 0, 1.2070143)
+script = ExtResource("1_6ld7e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cobble" unique_id=1917825538]
+mesh = SubResource("SphereMesh_ykqaj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cobble" unique_id=115592981]
+shape = SubResource("BoxShape3D_sjs6u")

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c56sujjlvsgrk"]
+
+[ext_resource type="Script" uid="uid://bb88q40hs7cv2" path="res://scripts/plank.gd" id="1_p7tvc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rgd6w"]
+albedo_color = Color(0.73552793, 0.34339428, 0.09129994, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_qvtby"]
+material = SubResource("StandardMaterial3D_rgd6w")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hh0w0"]
+
+[node name="Plank" type="Node3D" unique_id=1014208057]
+
+[node name="Plank" type="RigidBody3D" parent="." unique_id=788947838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6681347, 0, -2.5950541)
+script = ExtResource("1_p7tvc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Plank" unique_id=997302740]
+mesh = SubResource("PrismMesh_qvtby")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plank" unique_id=659007917]
+shape = SubResource("BoxShape3D_hh0w0")

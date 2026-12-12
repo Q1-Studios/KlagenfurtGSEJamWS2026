@@ -14,11 +14,19 @@ config/name="Klagenfurt GSE Jam WS 2026"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://assets/sprites/icon.svg"
 
+[autoload]
+
+InventoryEnums="*uid://blq3vdqabg7q8"
+
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
+
+[filesystem]
+
+import/blender/enabled=false
 
 [gui]
 
@@ -45,6 +53,13 @@ player1_up={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 0,
+"axis": 1,
+"axis_value": -1.0,
+"script": null
 )]
 }
 player1_down={
@@ -65,6 +80,13 @@ player1_down={
 "unicode": 115,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 0,
+"axis": 1,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -87,6 +109,13 @@ player1_left={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 0,
+"axis": 0,
+"axis_value": -1.0,
+"script": null
 )]
 }
 player1_right={
@@ -107,6 +136,13 @@ player1_right={
 "unicode": 100,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 0,
+"axis": 0,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -129,6 +165,13 @@ player2_up={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 1,
+"axis": 1,
+"axis_value": -1.0,
+"script": null
 )]
 }
 player2_down={
@@ -149,6 +192,13 @@ player2_down={
 "unicode": 0,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 1,
+"axis": 1,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -171,6 +221,13 @@ player2_right={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 1,
+"axis": 0,
+"axis_value": 1.0,
+"script": null
 )]
 }
 player2_left={
@@ -189,6 +246,113 @@ player2_left={
 "physical_keycode": 4194319,
 "key_label": 0,
 "unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 1,
+"axis": 0,
+"axis_value": -1.0,
+"script": null
+)]
+}
+interact={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 69,
+"key_label": 0,
+"unicode": 101,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+player1_interact={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 69,
+"key_label": 0,
+"unicode": 101,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 0,
+"button_index": 2,
+"pressure": 0.0,
+"pressed": true,
+"script": null
+)]
+}
+player2_interact={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 32,
+"key_label": 0,
+"unicode": 32,
+"location": 0,
+"echo": false,
+"script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": 1,
+"button_index": 2,
+"pressure": 0.0,
+"pressed": true,
+"script": null
+)]
+}
+inventory={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 73,
+"key_label": 0,
+"unicode": 105,
 "location": 0,
 "echo": false,
 "script": null
