@@ -11,7 +11,7 @@ material = SubResource("StandardMaterial3D_3vyb7")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
 
-[node name="Player" type="CharacterBody3D" unique_id=966253049]
+[node name="Player" type="CharacterBody3D" unique_id=966253049 groups=["Players"]]
 script = ExtResource("1_3vyb7")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=689156124]

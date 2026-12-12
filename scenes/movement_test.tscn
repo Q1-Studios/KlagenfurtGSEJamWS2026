@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dgo4dfuxthtdb" path="res://scenes/wolphi.tscn" id="1_755td"]
 [ext_resource type="PackedScene" uid="uid://c37y4e1mte5kw" path="res://scenes/player.tscn" id="1_nyyim"]
 [ext_resource type="PackedScene" uid="uid://i3yo5ljguy1h" path="res://scenes/wall_test.tscn" id="3_08uda"]
+[ext_resource type="PackedScene" uid="uid://3o6dh88un3n" path="res://scenes/mainCamera.tscn" id="3_qolh1"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_74e6u"]
 vertices = PackedVector3Array(3.3841248, 1, -10.092346, 3.6341248, 1, -9.592346, 12.134125, 1, -9.592346, 12.134125, 1, -42.592346, -14.115875, 1, -8.842346, -3.6158752, 1, -8.842346, -3.3658752, 1, -9.842346, -13.865875, 1, -42.592346, 3.6341248, 1, -8.092346, 2.1341248, 1, -7.842346, 3.6341248, 1, -7.342346, 12.134125, 1, 0.15765381, 3.6341248, 1, 0.15765381, 1.3841248, 1, -1.5923462, 1.6341248, 1, -7.592346, -3.3658752, 1, -7.592346, -3.3658752, 1, -1.5923462, -14.115875, 1, -0.3423462, -3.6158752, 1, -0.3423462, 2.6341248, 4.25, -0.3423462, 2.6341248, 4.25, -6.592346, 2.3841248, 4.25, -0.8423462, -2.6158752, 4.25, -0.5923462, -3.6158752, 1, 0.4076538, -3.1158752, 1, 0.6576538, -14.115875, 1, 17.157654, -3.1158752, 1, 17.157654, 3.3841248, 1, 0.6576538, 12.134125, 1, 17.157654)
@@ -35,8 +36,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5658169, -30.07846)
 transform = Transform3D(0.008712096, 0.9983144, -0.05738033, 0.0005007276, 0.057378147, 0.9983524, 0.9999619, -0.008726474, 3.16724e-10, 0, 37.85085, 0)
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=859250218]
-transform = Transform3D(0.005713596, 0.6898903, -0.72389144, 0.007343725, 0.7238548, 0.68991333, 0.9999567, -0.009257945, -0.000930551, -24.214367, 23.659521, -16.161276)
+[node name="MainCamera" parent="." unique_id=877952760 instance=ExtResource("3_qolh1")]
+transform = Transform3D(-0.43626857, 0.75028485, -0.49673176, 0.04999048, 0.57139385, 0.81915206, 0.89842683, 0.33253846, -0.28678825, -16, 13, -40)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1919420678]
 navigation_mesh = SubResource("NavigationMesh_74e6u")

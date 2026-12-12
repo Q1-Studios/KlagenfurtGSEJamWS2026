@@ -157,5 +157,8 @@ func is_target_player_within_attack_range() -> bool:
 	return global_position.distance_to(target_player.global_position) <= ATTACK_RANGE
 	
 func _on_collision_detection_area_body_entered(body: Node3D) -> void:
-	if current_state == PATROLLING and not body is Player:
+	if current_state == PATROLLING:
+		if body is Player and not (body as Player).is_downed():
+			return;
+		
 		patrol_vector = patrol_vector * -1

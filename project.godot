@@ -29,6 +29,10 @@ window/stretch/mode="canvas_items"
 
 import/blender/enabled=false
 
+[global_group]
+
+Players="All playable characters"
+
 [gui]
 
 common/auto_focus_strategy=1
