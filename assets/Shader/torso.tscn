@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bsk4axwnm4n2"]
+
+[ext_resource type="PackedScene" uid="uid://1xosrnqck6p4" path="res://assets/models/Torso.fbx" id="1_kx6d0"]
+[ext_resource type="Material" uid="uid://dwrnat3u2lw8i" path="res://assets/Shader/Torso.tres" id="2_j8n8h"]
+
+[node name="Torso" unique_id=1000204406 instance=ExtResource("1_kx6d0")]
+
+[node name="Torso" parent="." index="0" unique_id=1112616872]
+material_override = ExtResource("2_j8n8h")

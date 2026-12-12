@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://djfuxldsp6jrk"]
+
+[ext_resource type="PackedScene" uid="uid://d2goracgyvj4t" path="res://assets/models/right_Arm.fbx" id="1_yuu7x"]
+[ext_resource type="Material" uid="uid://c4tyjhn84iask" path="res://assets/Shader/Arm.tres" id="2_7w6mr"]
+
+[node name="right_Arm" unique_id=92275118 instance=ExtResource("1_yuu7x")]
+
+[node name="leftArm" parent="." index="0" unique_id=451656729]
+material_override = ExtResource("2_7w6mr")

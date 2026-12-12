@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ddcp1dfjh6ai0"]
+
+[ext_resource type="Shader" uid="uid://v31i1amh2mp1" path="res://assets/models/PixelShader.gdshader" id="1_7ho1o"]
+[ext_resource type="Texture2D" uid="uid://dumy1n0c0ugil" path="res://assets/textures/Head.png" id="2_7ho1o"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7ho1o")
+shader_parameter/Texture = ExtResource("2_7ho1o")
+shader_parameter/pixel_count = 64.0
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/tint2 = Color(1, 0, 0, 1)
+shader_parameter/replacement = Color(1, 0, 0, 1)
