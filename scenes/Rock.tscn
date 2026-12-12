@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dcrbdomcvobqm"]
+
+[ext_resource type="Script" uid="uid://cewcjoyk221qn" path="res://scripts/rock.gd" id="1_bpoff"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wmx41"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_35kyv"]
+albedo_color = Color(0.24985075, 0.24985075, 0.24985075, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8hfn2"]
+material = SubResource("StandardMaterial3D_35kyv")
+
+[node name="Rock" type="Node3D" unique_id=370555960]
+
+[node name="Rock" type="StaticBody3D" parent="." unique_id=681936940]
+script = ExtResource("1_bpoff")
+rockScene = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rock" unique_id=895016404]
+shape = SubResource("BoxShape3D_wmx41")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rock" unique_id=1285667885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.012227058)
+mesh = SubResource("BoxMesh_8hfn2")

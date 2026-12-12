@@ -13,7 +13,6 @@ material = SubResource("StandardMaterial3D_eiqnj")
 [node name="Cobble" type="Node3D" unique_id=2118480557]
 
 [node name="Cobble" type="RigidBody3D" parent="." unique_id=1373658221]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6681347, 0, 1.2070143)
 script = ExtResource("1_6ld7e")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cobble" unique_id=1917825538]

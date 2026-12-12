@@ -23,7 +23,8 @@ signal endurance_update(endurance: float)
 @onready var childRayCast = $PlayerRaycast
 @onready var regain_endurance_timer: Timer = $RegainEnduranceTimer
 @onready var player_model: PlayerModel = $PlayerChar
-@onready var inventory_array = []
+
+@onready var inventory_array = [Vector2(1.0, 1.0)]
 
 
 var playerId: String = str("player", player_number);
@@ -32,12 +33,11 @@ var endurance: float
 
 func _ready() -> void:
 	playerId = str("player", player_number)
-	active_hand = InventoryEnums.ITEMS.EMPTY
+	active_hand = InventoryEnums.ITEMS.AXE
 	health = base_health
 	endurance = base_endurance
 	regain_endurance_timer.timeout.connect(_on_regain_endurance_timer_timeout)
 	regain_endurance_timer.start(regain_endurance_cooldown_sec)
-	#print(active_hand, " player call")
 
 func _physics_process(delta: float) -> void:
 	
@@ -118,8 +118,10 @@ func get_input_Interaction() -> void:
 func print_inventory() -> void:
 	# please add player 2/ general multiplayer support
 	if Input.is_action_pressed("inventory"):
-		for x in inventory_array:
-			print(InventoryEnums.ITEMS.keys()[x])
+		print(inventory_array.size())
+		for itemTuple in inventory_array:
+			#print(InventoryEnums.ITEMS.keys()[itemTuple.x])
+			print(InventoryEnums.ITEMS.keys()[itemTuple.x], " count ", itemTuple.y)
 
 func update_endurance(val: float) -> void:
 	endurance = clamp(0, endurance + val, base_endurance)

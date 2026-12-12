@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://chjg7443ygnas"]
+
+[ext_resource type="Script" uid="uid://bm0y8uewft2v3" path="res://scripts/berry_bush.gd" id="1_2i71m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xuug"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7670r"]
+albedo_color = Color(0, 0.6958765, 0.12025759, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vw4x5"]
+material = SubResource("StandardMaterial3D_7670r")
+
+[node name="BerryBush" type="Node3D" unique_id=1329954292]
+
+[node name="BerryBush" type="StaticBody3D" parent="." unique_id=2132669189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6596751, -2.708943, -3.718381)
+script = ExtResource("1_2i71m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BerryBush" unique_id=743275859]
+shape = SubResource("BoxShape3D_3xuug")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BerryBush" unique_id=327984924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.012227058)
+mesh = SubResource("CylinderMesh_vw4x5")

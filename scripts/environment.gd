@@ -2,15 +2,33 @@ extends Node3D
 
 # Called when the node enters the scene tree for the first time.
 
+@export var treeScene: PackedScene
+@export var rockScene: PackedScene
+@export var berryBushScene: PackedScene
+
+
 @export var plankScene: PackedScene
 @export var cobbleScene: PackedScene
 @export var berryScene: PackedScene
 
+var playerPosition
+
+
 func _ready() -> void:
-	get_node("Player/PlayerRaycast").spawnPickup.connect(spawnPickup)
+	#get_node("Interactible").connect("spawnPickup", spawnPickup)
+	#
+	#var newTree = treeScene.instantiate()
+	#add_child(newTree)
+	#
+	#var newRock = rockScene.instantiate()
+	#add_child(newRock)
+#
+	#var newBerryBush = berryBushScene.instantiate()
+	#add_child(newBerryBush)
+
 	pass # Replace with function body.
 
-var playerPosition
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	playerPosition = get_node("Player").position
@@ -30,4 +48,3 @@ func spawnPickup(position, type) -> void:
 				var newBerry = berryScene.instantiate()
 				add_child(newBerry)
 				newBerry.position = to_local(playerPosition)
-	pass

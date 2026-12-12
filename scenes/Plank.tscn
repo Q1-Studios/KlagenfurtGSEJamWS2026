@@ -13,7 +13,7 @@ material = SubResource("StandardMaterial3D_rgd6w")
 [node name="Plank" type="Node3D" unique_id=1014208057]
 
 [node name="Plank" type="RigidBody3D" parent="." unique_id=788947838]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6681347, 0, -2.5950541)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 script = ExtResource("1_p7tvc")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Plank" unique_id=997302740]

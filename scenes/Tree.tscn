@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dp0mmy8cagbyd"]
+
+[ext_resource type="Script" uid="uid://dcd0jnud8j203" path="res://scripts/treeInherited.gd" id="1_2cic4"]
+[ext_resource type="PackedScene" uid="uid://c56sujjlvsgrk" path="res://scenes/Plank.tscn" id="2_omb14"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_omb14"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bfs3g"]
+albedo_color = Color(0.7921292, 0.2720872, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_874r4"]
+material = SubResource("StandardMaterial3D_bfs3g")
+
+[node name="Tree" type="Node3D" unique_id=305445642]
+
+[node name="Tree" type="StaticBody3D" parent="." unique_id=307084667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.3424249, -7.491255)
+script = ExtResource("1_2cic4")
+plankScene = ExtResource("2_omb14")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tree" unique_id=2117019032]
+shape = SubResource("BoxShape3D_omb14")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Tree" unique_id=735718629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029933453, 0, -0.0214777)
+mesh = SubResource("CapsuleMesh_874r4")
