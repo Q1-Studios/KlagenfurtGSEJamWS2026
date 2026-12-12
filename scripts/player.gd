@@ -16,7 +16,7 @@ var playerId: String = str("player", player_number);
 
 func _ready() -> void:
 	playerId = str("player", player_number)
-	active_hand = InventoryEnums.ITEMS.AXE
+	active_hand = InventoryEnums.ITEMS.EMPTY
 	#print(active_hand, " player call")
 
 func _physics_process(delta: float) -> void:
@@ -56,4 +56,3 @@ func print_inventory() -> void:
 	if Input.is_action_pressed("inventory"):
 		for x in inventory_array:
 			print(InventoryEnums.ITEMS.keys()[x])
-	

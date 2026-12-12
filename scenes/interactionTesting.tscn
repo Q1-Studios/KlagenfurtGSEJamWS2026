@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://c56sujjlvsgrk" path="res://scenes/Plank.tscn" id="2_tml4b"]
 [ext_resource type="Script" uid="uid://b0kt0effpewct" path="res://scripts/tree.gd" id="2_watdo"]
 [ext_resource type="PackedScene" uid="uid://x4i40vjb1kl2" path="res://scenes/Cobble.tscn" id="3_dsxu5"]
+[ext_resource type="PackedScene" uid="uid://ct86bualbcfn7" path="res://scenes/berry.tscn" id="4_dsxu5"]
+[ext_resource type="Script" uid="uid://bm0y8uewft2v3" path="res://scripts/berry_bush.gd" id="7_tml4b"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_35kyv"]
 
@@ -21,15 +23,26 @@ albedo_color = Color(0.7921292, 0.2720872, 0, 1)
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_6gpmm"]
 material = SubResource("StandardMaterial3D_bfs3g")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1x33v"]
+albedo_color = Color(0.21806103, 0.21806103, 0.21806103, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_35kyv"]
+material = SubResource("StandardMaterial3D_1x33v")
 size = Vector3(100, 1, 100)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6gpmm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7670r"]
+albedo_color = Color(0, 0.6958765, 0.12025759, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vcmpl"]
+material = SubResource("StandardMaterial3D_7670r")
 
 [node name="InteractionTesting" type="Node3D" unique_id=476588153]
 script = ExtResource("1_gcqlq")
 plankScene = ExtResource("2_tml4b")
 cobbleScene = ExtResource("3_dsxu5")
+berryScene = ExtResource("4_dsxu5")
 
 [node name="Rock" type="StaticBody3D" parent="." unique_id=437273051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7778013, -2.708943, -5.5876007)
@@ -65,6 +78,7 @@ shape = SubResource("BoxShape3D_6gpmm")
 
 [node name="Player" parent="." unique_id=966253049 instance=ExtResource("1_6gpmm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8276068, 0)
+active_hand = 11
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1791587642]
 transform = Transform3D(-0.0160598, -0.69811785, 0.7158027, -0.015659077, 0.7159829, 0.6979422, -0.99974847, 9.315566e-10, -0.022430422, 12.38533, 3.385124, 1.1460049)
@@ -72,3 +86,14 @@ fov = 87.97011
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1391652281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.263733, 8.534335)
+
+[node name="BerryBush" type="StaticBody3D" parent="." unique_id=1058282486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6596751, -2.708943, -3.718381)
+script = ExtResource("7_tml4b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BerryBush" unique_id=1180687832]
+shape = SubResource("BoxShape3D_35kyv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BerryBush" unique_id=559561629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.012227058)
+mesh = SubResource("CylinderMesh_vcmpl")

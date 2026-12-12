@@ -31,7 +31,6 @@ func collision_logic() -> void:
 	match parentPlayer.active_hand:
 		InventoryEnums.ITEMS.PICKAXE:
 			if collider is Rock:
-				print(collider)
 				collider.queue_free()
 				
 				emit_signal("spawnPickup", collisionPoint, InventoryEnums.ITEMS.STONE)
@@ -41,6 +40,14 @@ func collision_logic() -> void:
 				collider.queue_free()
 				
 				emit_signal("spawnPickup", collisionPoint, InventoryEnums.ITEMS.WOOD)
+				
+		_:
+			print("Default hand")
+			if collider is BerryBush:
+				print("bery")
+				collider.queue_free()
+				
+				emit_signal("spawnPickup", collisionPoint, InventoryEnums.ITEMS.BERRY)
 
 
 	if is_instance_of(collider, Pickup):
@@ -53,4 +60,9 @@ func collision_logic() -> void:
 			"Cobble":
 				print("collected cobble")
 				parentPlayer.inventory_array.append(InventoryEnums.ITEMS.STONE)
+				collider.queue_free()
+				
+			"Berry":
+				print("collected berry")
+				parentPlayer.inventory_array.append(InventoryEnums.ITEMS.BERRY)
 				collider.queue_free()

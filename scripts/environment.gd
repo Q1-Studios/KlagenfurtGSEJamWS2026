@@ -4,6 +4,7 @@ extends Node3D
 
 @export var plankScene: PackedScene
 @export var cobbleScene: PackedScene
+@export var berryScene: PackedScene
 
 func _ready() -> void:
 	get_node("Player/PlayerRaycast").spawnPickup.connect(spawnPickup)
@@ -24,4 +25,9 @@ func spawnPickup(position, type) -> void:
 			var newCobble = cobbleScene.instantiate()
 			add_child(newCobble)
 			newCobble.position = to_local(playerPosition)
+		InventoryEnums.ITEMS.BERRY:
+			for x in randi_range(1,3):
+				var newBerry = berryScene.instantiate()
+				add_child(newBerry)
+				newBerry.position = to_local(playerPosition)
 	pass
