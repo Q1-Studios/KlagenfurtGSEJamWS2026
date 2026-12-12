@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b7led72r2p0ng"]
+
+[ext_resource type="Script" uid="uid://duu36qamtggli" path="res://scripts/theFog.gd" id="1_bsj6x"]
+[ext_resource type="PackedScene" uid="uid://ds8acbt1hit0c" path="res://assets/models/FogPillar.tscn" id="2_ijn7a"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ijn7a"]
+noise_type = 3
+frequency = 0.0296
+fractal_lacunarity = 1.66
+fractal_gain = 0.51
+fractal_weighted_strength = 0.3
+cellular_distance_function = 1
+cellular_jitter = 0.725
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_ijn7a"]
+noise = SubResource("FastNoiseLite_ijn7a")
+
+[node name="TheFog" type="Node3D" unique_id=159619390]
+script = ExtResource("1_bsj6x")
+fogPillar = ExtResource("2_ijn7a")
+fog_noise_texture = SubResource("NoiseTexture3D_ijn7a")
+width = 50
+noiseIntensity = 25.0
+noiseAnimSpeed = 15.0
