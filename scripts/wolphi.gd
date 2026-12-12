@@ -6,7 +6,9 @@ class_name Wolphi
 
 enum { PATROLLING, CHASING, ATTACKING }
 
-const SPEED: float = 0.75
+const PATROL_SPEED: float = 2.0
+const CHASE_SPEED: float = 4.0
+const ROTATION_SPEED = 8.0
 
 var current_state = PATROLLING
 var target_player: Player = null
@@ -33,6 +35,9 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
+	#check if player is in target	
+	target_player = get_target_player()
+	
 	match current_state:
 		PATROLLING:
 			patrol(delta)
@@ -43,15 +48,16 @@ func _physics_process(delta: float) -> void:
 
 	
 	
-func patrol(_delta: float) -> void:
-	#TODO: How does the idle patrolling look like?
-	velocity = patrol_vector.normalized() * SPEED
-	look_at(global_position + velocity)
+func patrol(delta: float) -> void:
+	if is_target_player_visible():
+		current_state = CHASING
+	
+	velocity = patrol_vector.normalized() * PATROL_SPEED
+	rotation.y = lerp_angle(rotation.y, atan2(-velocity.x, -velocity.z), delta * ROTATION_SPEED)
 	move_and_slide()
 	
-func chase_player(_delta: float) -> void:
-	target_player = get_target_player()
-	if not target_player or not is_instance_valid(target_player):
+func chase_player(delta: float) -> void:
+	if not target_player or not is_instance_valid(target_player) or not is_target_player_visible():
 		print("Player lost! Switching to patrol mode")
 		target_player = null
 		current_state = PATROLLING
@@ -60,34 +66,14 @@ func chase_player(_delta: float) -> void:
 	# Navigation
 	navgiation_agent.target_position = target_player.global_position
 	var next_nav_point = navgiation_agent.get_next_path_position()
-	velocity = (next_nav_point - global_position) * SPEED
+	velocity = (next_nav_point - global_position).normalized() * CHASE_SPEED
 	
 	# Rotation
-	var look_direction = Vector3(
-		target_player.global_position.x, 
-		global_position.y, 
-		target_player.global_position.z
-	);
-	
-	look_at(look_direction)
-	
+	rotation.y = lerp_angle(rotation.y, atan2(-velocity.x, -velocity.z), delta * ROTATION_SPEED)
 	move_and_slide()
 	
 func attack_player(_delta: float) -> void:
 	pass;
-	
-func _on_player_detection_area_body_entered(body: Node3D) -> void:
-	if current_state == PATROLLING and not target_player and body is Player:
-		print("Player detected! Switching to chase mode") 
-		target_player = body as Player
-		current_state = CHASING
-
-
-func _on_player_detection_area_body_exited(body: Node3D) -> void:
-	if body == target_player and not get_target_player():
-		print("Player lost! Switching to patrol mode")
-		target_player = null;
-		current_state = PATROLLING
 		
 		
 func get_target_player() -> Player:
@@ -102,7 +88,6 @@ func get_target_player() -> Player:
 	var potential_new_target: Player = null
 	for i in range(player_detection_cast.get_collision_count()):
 		var collider = player_detection_cast.get_collider(i)
-		print("Colliding with %s" % collider.get_class())
 		if not collider:
 			continue;
 			
@@ -116,9 +101,30 @@ func get_target_player() -> Player:
 		
 	# if another player in sight, turn to him
 	return potential_new_target
+
+func is_target_player_visible() -> bool:
+	
+	if not target_player:
+		return false
+	
+	var space_state = get_world_3d().direct_space_state
+	var query = PhysicsRayQueryParameters3D.create(global_position, target_player.global_position)
+	var result = space_state.intersect_ray(query)
+	
+	if not result:
+		return false
 		
+	var collider = result["collider"]
+	print(str("Hit a point with ray cast: ", collider.get_class()))
+	
+	if not collider is Player:
+		return false
+		
+	return true
+		
+	
 
 
-func _on_collision_detection_area_body_entered(_body: Node3D) -> void:
-	if current_state == PATROLLING:
+func _on_collision_detection_area_body_entered(body: Node3D) -> void:
+	if current_state == PATROLLING and not body is Player:
 		patrol_vector = patrol_vector * -1
