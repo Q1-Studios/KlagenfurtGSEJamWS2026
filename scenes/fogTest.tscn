@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dk63ruiddeqe5"]
+
+[ext_resource type="PackedScene" uid="uid://b7led72r2p0ng" path="res://assets/models/theFog.tscn" id="1_pe4py"]
+
+[sub_resource type="Environment" id="Environment_txkxd"]
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+
+[node name="FogTest" type="Node3D" unique_id=470453600]
+
+[node name="TheFog" parent="." unique_id=159619390 instance=ExtResource("1_pe4py")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030555606, 0, 0.0011441708)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=587533268]
+environment = SubResource("Environment_txkxd")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=36605995]
+transform = Transform3D(1, 0, 0, 0, 0.36274445, -0.93188864, 0, 0.93188864, 0.36274445, 21.955822, 0, 0)
