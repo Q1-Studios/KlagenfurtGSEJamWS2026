@@ -25,3 +25,5 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -
 collision_mask = 3
 debug_shape_custom_color = Color(1, 0, 0, 1)
 script = ExtResource("2_g2els")
+
+[node name="RegainEnduranceTimer" type="Timer" parent="." unique_id=1071449756]
