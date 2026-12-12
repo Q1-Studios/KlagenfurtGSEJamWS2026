@@ -32,9 +32,10 @@ func generate_world():
 		var safe_path = $PathGenerator.generate_path(Vector2i(length, width), Vector2i(start_position[2], start_position[0]), Vector2i(hut_position[2], hut_position[0]), 30)
 		print(safe_path)
 		for tile in safe_path:
-			for dx in [-1, 0, 1]:
-				for dz in [-1, 0, 1]:
-					var safe_tile = Vector3i(tile[1], 0, tile[0])
+			for dx in [0, 1]:
+				for dz in [0, 1]:
+					var safe_tile = Vector3i(tile[1]+dx, 0, tile[0]+dz)
+					#var safe_tile = Vector3i(tile[1], 0, tile[0])
 					if safe_tile not in safe_tiles:
 						safe_tiles.append(safe_tile)
 	
@@ -57,5 +58,6 @@ func place_objects():
 	print(start_position in safe_tiles)
 	print(safe_tiles)
 	
-	$Player2.position = hut_position #+ Vector3i.UP*2
+	$Player2.position = grid_map.map_to_local(start_position) #+ Vector3i.UP*2
+	$Player.position = grid_map.map_to_local(hut_position) #+ Vector3i.UP*2
 	print($Player2.position)

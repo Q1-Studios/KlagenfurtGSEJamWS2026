@@ -882,6 +882,8 @@ script = ExtResource("3_n1lny")
 
 [node name="GridMap" type="GridMap" parent="." unique_id=803989358]
 mesh_library = SubResource("MeshLibrary_dy67x")
+cell_size = Vector3(1, 1, 1)
+cell_scale = 0.5
 data = {
 "cells": PackedInt32Array(0, 0, 15, 0, 65535, 15, 0, 65534, 15, 65535, 65534, 15, 65535, 65535, 15, 65535, 0, 15)
 }
