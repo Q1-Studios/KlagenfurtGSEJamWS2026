@@ -1,12 +1,13 @@
 extends Node3D
 
-enum Tile { FLOOR, WATER, INDESTRUCTIBLE, TREE, STONE, BUSH, HEALING, COAL, IRON }
+enum Tile { FLOOR, WATER, INDESTRUCTIBLE, TREE, STONE, BUSH, HEALING, COAL, IRON, HUT }
 
 const NEIGHBORS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 
 @export_group("General")
 @export var map_seed: int = 0 # 0 -> random seed
 @export var difficulty: float = 1
+@export var hut_size: float = 5
 @export var auto_generate := true
 @export var replace := false # debug regenerate map
 @export var debug_print := false 
@@ -80,6 +81,7 @@ var bush_tiles: Array[Vector3i]
 var healing_tiles: Array[Vector3i]
 var coal_tiles: Array[Vector3i]
 var iron_tiles: Array[Vector3i]
+var hut_tiles: Array[Vector3i]
 
 @onready var grid_map: GridMap = $GridMap
 
@@ -285,7 +287,7 @@ func _generateMountains(difficulty_modifier: float) -> void:
 			var m := mountain[i]
 			if m >= threshold:
 				# if on safe path change to stone
-				grid[i] = Tile.STONE if safe[i] or _isNearSpawn(x, z, 3) else Tile.INDESTRUCTIBLE
+				grid[i] = Tile.STONE if safe[i] or _isNearSpawn(x, z, hut_size/2+3) else Tile.INDESTRUCTIBLE
 			elif m >= threshold - stone_ring:
 				grid[i] = Tile.STONE
 
@@ -363,7 +365,9 @@ func _generateRareResources() -> void:
 func _clearSpawnArea() -> void:
 	for z in length:
 		for x in width:
-			if _isNearSpawn(x, z, 1):
+			if _isNearSpawn(x, z, hut_size/2):
+				grid[_getid(x, z)] = Tile.HUT
+			elif _isNearSpawn(x, z, hut_size/2+1):
 				grid[_getid(x, z)] = Tile.FLOOR
 
 
@@ -477,7 +481,7 @@ func _growResource(region: PackedByteArray, tile: Tile, amount: int) -> void:
 	var preferedLocation: Array[int] = []
 	var free: Array[int] = []
 	for i in width * length:
-		if not region[i] or grid[i] != Tile.FLOOR or _isNearSpawn(i % width, i / width, 1):
+		if not region[i] or grid[i] != Tile.FLOOR or _isNearSpawn(i % width, i / width, hut_size/2+1):
 			continue
 		free.append(i)
 		for d in NEIGHBORS:
@@ -505,7 +509,7 @@ func _growResource(region: PackedByteArray, tile: Tile, amount: int) -> void:
 			var z := i / width + d.y
 			if _inBounds(x, z):
 				var j := _getid(x, z)
-				if region[j] and grid[j] == Tile.FLOOR and not _isNearSpawn(x, z, 1):
+				if region[j] and grid[j] == Tile.FLOOR and not _isNearSpawn(x, z, hut_size/2+1):
 					preferedLocation.append(j)
 
 func _mergeTileLists() -> void:
@@ -518,7 +522,7 @@ func _mergeTileLists() -> void:
 		bush_tiles, 
 		healing_tiles, 
 		coal_tiles, 
-		iron_tiles
+		iron_tiles,
 		]:
 		list.clear()
 	var lists := {
@@ -556,14 +560,15 @@ func placeTiles() -> void:
 		Tile.BUSH: lib.find_item_by_name("cap"),
 		Tile.HEALING: lib.find_item_by_name("hole2"),
 		Tile.COAL: lib.find_item_by_name("cornerbevel"),
-		Tile.IRON: lib.find_item_by_name("cornersharp")
+		Tile.IRON: lib.find_item_by_name("cornersharp"),
+		Tile.HUT: lib.find_item_by_name("skinnylane")
 	}
 	for z in length:
 		for x in width:
 			var i := _getid(x, z)
 			var t := grid[i]
 			var cell := Vector3i(x, 0, z)
-			if t == Tile.WATER:
+			if t == Tile.WATER or t == Tile.HUT:
 				grid_map.set_cell_item(cell, ids[t])
 				continue
 			grid_map.set_cell_item(cell, safe_id if safe[i] else floor_id)
@@ -584,7 +589,8 @@ func mapToString() -> String:
 		Tile.BUSH: "b", 
 		Tile.HEALING: "+", 
 		Tile.COAL: "c", 
-		Tile.IRON: "i"
+		Tile.IRON: "i",
+		Tile.HUT: "H"
 	}
 	var out := "seed %d\n" % current_seed
 	for x in width:
@@ -594,7 +600,7 @@ func mapToString() -> String:
 			if x == start_position.x and z == start_position.z:
 				row += "S"
 			elif x == hut_position.x and z == hut_position.z:
-				row += "H"
+				row += "G"
 			elif grid[i] == Tile.FLOOR and safe[i]:
 				row += ":"
 			else:
