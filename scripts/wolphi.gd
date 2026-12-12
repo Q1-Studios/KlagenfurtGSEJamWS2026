@@ -90,12 +90,15 @@ func chase_player(delta: float) -> void:
 	move_and_slide()
 	
 func attack_player(_delta: float) -> void:
-	if not is_target_player_within_attack_range():
+	if not is_target_player_within_attack_range() or target_player.is_downed():
 		current_state = CHASING
+		return
+		
+	if target_player.is_downed():
+		current_state = PATROLLING
 		return
 	
 	if not attack_cooldown_timer.is_stopped():
-		print("Attack cooldown active")
 		return
 	
 	print("Attacking player for %s damage" % str(DAMAGE))
@@ -118,11 +121,11 @@ func get_target_player() -> Player:
 		if not collider:
 			continue;
 			
-		if target_player == collider:
+		if target_player == collider and not target_player.is_downed():
 			# targeted player still visible,  so keep chasing
 			return target_player	
 			
-		if collider is Player:
+		if collider is Player and not (collider as Player).is_downed():
 			# collides with another player, so update targeted player
 			potential_new_target = collider
 		
@@ -130,7 +133,7 @@ func get_target_player() -> Player:
 	return potential_new_target
 
 func is_target_player_visible() -> bool:
-	if not target_player or not is_instance_valid(target_player):
+	if not target_player or not is_instance_valid(target_player) or target_player.is_downed():
 		return false
 	
 	# spawn single ray cast to see if player is still visible

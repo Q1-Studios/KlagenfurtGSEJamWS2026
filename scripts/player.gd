@@ -1,6 +1,7 @@
 extends CharacterBody3D
 class_name Player
 
+signal health_update(health: float)
 signal endurance_update(endurance: float)
 
 @export_category("Misc")
@@ -37,7 +38,9 @@ func _ready() -> void:
 	#print(active_hand, " player call")
 
 func _physics_process(delta: float) -> void:
-	move_player(delta)
+	
+	if not is_downed():
+		move_player(delta)
 	get_input_Interaction()
 	print_inventory()
 	
@@ -77,11 +80,17 @@ func is_sprinting() -> bool:
 	return Input.is_action_pressed("%s_sprint" % playerId)
 
 func take_damage(dmg: float) -> void:
-	health = max(0, health - dmg)
-	
-	if health <= 0:
+	update_health(-dmg)
+	if is_downed():
 		print("Player %s down" % playerId)
-		queue_free()
+		rotate_z(deg_to_rad(90))
+		
+func update_health(val: float) -> void:
+	health = clamp(0, health + val, base_health)
+	health_update.emit(health)
+	
+func is_downed() -> bool:
+	return health <= 0
 
 func get_input_Interaction() -> void:
 	if Input.is_action_pressed(str(playerId, "_interact")):
