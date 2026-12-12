@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c0w574edp0rra"]
+
+[ext_resource type="PackedScene" uid="uid://vlspm70jghox" path="res://assets/models/Head.fbx" id="1_jaaml"]
+[ext_resource type="Material" uid="uid://ddcp1dfjh6ai0" path="res://assets/Shader/Head.tres" id="2_fk46y"]
+
+[node name="Head" unique_id=1752304720 instance=ExtResource("1_jaaml")]
+
+[node name="Head" parent="." index="0" unique_id=914176231]
+material_override = ExtResource("2_fk46y")

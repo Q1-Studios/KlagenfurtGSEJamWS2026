@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bel13j51qgebt"]
+
+[ext_resource type="Shader" uid="uid://v31i1amh2mp1" path="res://assets/models/PixelShader.gdshader" id="1_k5cws"]
+[ext_resource type="Texture2D" uid="uid://h0kvqoh0bnw7" path="res://assets/textures/left_foot.png" id="2_k5cws"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_k5cws")
+shader_parameter/Texture = ExtResource("2_k5cws")
+shader_parameter/pixel_count = 64.0
+shader_parameter/tint = Color(1, 1, 1, 1)

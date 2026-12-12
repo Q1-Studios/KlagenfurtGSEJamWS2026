@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://i3yo5ljguy1h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eedix"]
+albedo_color = Color(0, 1, 0.13725491, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eedix"]
+material = SubResource("StandardMaterial3D_eedix")
+size = Vector3(1, 4, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o35ga"]
+size = Vector3(1, 4, 6)
+
+[node name="WallTest" type="StaticBody3D" unique_id=2110156532]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1209731550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8722198, 0)
+mesh = SubResource("BoxMesh_eedix")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1138591421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8791466, 0)
+shape = SubResource("BoxShape3D_o35ga")

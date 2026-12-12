@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ds8acbt1hit0c"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_777s3"]
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_txkxd"]
+noise = SubResource("FastNoiseLite_777s3")
+
+[sub_resource type="FogMaterial" id="FogMaterial_777s3"]
+density = 0.8392
+height_falloff = 0.23987482
+density_texture = SubResource("NoiseTexture3D_txkxd")
+
+[node name="FogPillar" type="MeshInstance3D" unique_id=221476004]
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=1319738012]
+size = Vector3(10, 1, 1)
+material = SubResource("FogMaterial_777s3")

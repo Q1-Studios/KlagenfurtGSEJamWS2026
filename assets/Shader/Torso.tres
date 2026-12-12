@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dwrnat3u2lw8i"]
+
+[ext_resource type="Shader" uid="uid://v31i1amh2mp1" path="res://assets/models/PixelShader.gdshader" id="1_r4vak"]
+[ext_resource type="Texture2D" uid="uid://ch7vhhjcvoayo" path="res://assets/textures/Torso.png" id="2_r4vak"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_r4vak")
+shader_parameter/Texture = ExtResource("2_r4vak")
+shader_parameter/pixel_count = 64.0
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/tint2 = Color(0.85638684, 0, 0.20186836, 1)
+shader_parameter/replacement = Color(0.17990151, 0.020640353, 0, 1)

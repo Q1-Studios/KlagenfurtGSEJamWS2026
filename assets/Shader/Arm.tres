@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c4tyjhn84iask"]
+
+[ext_resource type="Shader" uid="uid://v31i1amh2mp1" path="res://assets/models/PixelShader.gdshader" id="1_8mu8j"]
+[ext_resource type="Texture2D" uid="uid://cqr0e3l0x1dsf" path="res://assets/textures/leftArm.png" id="2_8mu8j"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8mu8j")
+shader_parameter/Texture = ExtResource("2_8mu8j")
+shader_parameter/pixel_count = 64.0
+shader_parameter/tint = Color(1, 1, 1, 1)

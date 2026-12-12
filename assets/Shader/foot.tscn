@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://qyaeunwiayr7"]
+
+[ext_resource type="PackedScene" uid="uid://dwpy3yatrrjpx" path="res://assets/models/Foot.fbx" id="1_hr2hu"]
+[ext_resource type="Material" uid="uid://bel13j51qgebt" path="res://assets/Shader/Foot.tres" id="2_ed46b"]
+
+[node name="Foot" unique_id=1514285969 instance=ExtResource("1_hr2hu")]
+
+[node name="left_foot" parent="." index="0" unique_id=593807124]
+material_override = ExtResource("2_ed46b")
