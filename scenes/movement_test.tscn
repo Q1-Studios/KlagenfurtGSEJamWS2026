@@ -26,11 +26,11 @@ transform = Transform3D(-0.9999706, 0, 0.007667315, 0, 1, 0, -0.007667315, 0, -0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8983393, 1.5532465, -3.9195518)
 
 [node name="Player2" parent="." unique_id=966253049 instance=ExtResource("1_nyyim")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.786272, 1.4409924, -28.488012)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -5.786272, 1.4409924, -28.488012)
 player_number = 2
 
 [node name="Player" parent="." unique_id=564409474 instance=ExtResource("1_nyyim")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5658169, -30.07846)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 1.5658169, -30.07846)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1306563638]
 transform = Transform3D(0.008712096, 0.9983144, -0.05738033, 0.0005007276, 0.057378147, 0.9983524, 0.9999619, -0.008726474, 3.16724e-10, 0, 37.85085, 0)

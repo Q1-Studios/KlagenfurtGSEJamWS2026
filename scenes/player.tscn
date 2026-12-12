@@ -2,22 +2,17 @@
 
 [ext_resource type="Script" uid="uid://dysihqjao4mve" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://y2vkc73hp406" path="res://scripts/player1Raycasrt.gd" id="2_g2els"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vyb7"]
-albedo_color = Color(0.08627451, 0.4, 1, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_u8vuu"]
-material = SubResource("StandardMaterial3D_3vyb7")
+[ext_resource type="PackedScene" uid="uid://oedttxc3qo0l" path="res://scenes/PlayerChar.tscn" id="3_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
+radius = 1.8476563
+height = 7.4522095
 
 [node name="Player" type="CharacterBody3D" unique_id=966253049 groups=["Players"]]
 script = ExtResource("1_3vyb7")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=689156124]
-mesh = SubResource("CapsuleMesh_u8vuu")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1750697013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1003113, 0)
 shape = SubResource("CapsuleShape3D_3vyb7")
 
 [node name="PlayerRaycast" type="RayCast3D" parent="." unique_id=816478353]
@@ -27,3 +22,6 @@ debug_shape_custom_color = Color(1, 0, 0, 1)
 script = ExtResource("2_g2els")
 
 [node name="RegainEnduranceTimer" type="Timer" parent="." unique_id=1071449756]
+
+[node name="PlayerChar" parent="." unique_id=1768890670 instance=ExtResource("3_qhqgy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 5.3697615, 0)

@@ -8,4 +8,6 @@ render_priority = 0
 shader = ExtResource("1_2t83d")
 shader_parameter/Texture = ExtResource("2_2t83d")
 shader_parameter/pixel_count = 64.0
-shader_parameter/tint = Color(3.6098064e-07, 0.6470973, 0.10002608, 1)
+shader_parameter/tint = Color(0.6408636, 0.52327174, 0, 1)
+shader_parameter/tint2 = Color(1, 0, 0, 1)
+shader_parameter/replacement = Color(1, 0, 0, 1)

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://oedttxc3qo0l"]
 
+[ext_resource type="Script" uid="uid://cbswo8l6deg2r" path="res://scripts/playerModel.gd" id="1_3re2q"]
 [ext_resource type="PackedScene" uid="uid://do305nkysrt5a" path="res://scenes/backpack.tscn" id="1_at1on"]
 [ext_resource type="PackedScene" uid="uid://qyaeunwiayr7" path="res://assets/Shader/foot.tscn" id="1_f65yl"]
 [ext_resource type="PackedScene" uid="uid://c0w574edp0rra" path="res://scenes/head.tscn" id="2_etkma"]
@@ -549,7 +550,40 @@ _data = {
 &"Walk": SubResource("Animation_cmuxd")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3re2q"]
+animation = &"Attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qwgns"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8i2et"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_gqpl7"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_qwgns")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"Idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_8i2et")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"Walk"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_noo1q"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_d5coj"]
+graph_offset = Vector2(2.2042236, 91.98274)
+nodes/output/position = Vector2(1340, 260)
+nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_gqpl7")
+nodes/BlendSpace1D/position = Vector2(220, 230)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_noo1q")
+nodes/OneShot/position = Vector2(950, 250)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_3re2q")
+"nodes/Animation 2/position" = Vector2(489.31046, 426.7157)
+node_connections = [&"output", 0, &"OneShot", &"OneShot", 0, &"BlendSpace1D", &"OneShot", 1, &"Animation 2"]
+
+[sub_resource type="AnimationNodeObserverBlendSpace" id="AnimationNodeObserverBlendSpace_l606k"]
+
 [node name="PlayerChar" type="Node3D" unique_id=1768890670]
+script = ExtResource("1_3re2q")
 
 [node name="Foot_Right" parent="." unique_id=1514285969 instance=ExtResource("1_f65yl")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.0146820545, -3.6199102, 0.44136453)
@@ -575,3 +609,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014682531, -3.6199102, -0.3
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1547123066]
 libraries/ = SubResource("AnimationLibrary_vpsu0")
 script = ExtResource("6_vpsu0")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1155598465]
+tree_root = SubResource("AnimationNodeBlendTree_d5coj")
+anim_player = NodePath("../AnimationPlayer")
+parameters/BlendSpace1D/blend_position = 0.5
+parameters/BlendSpace1D/observer = SubResource("AnimationNodeObserverBlendSpace_l606k")
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0
+parameters/OneShot/observer = null
