@@ -38,7 +38,7 @@ func get_input_dir() -> Vector2:
 	)
 
 func get_input_Interaction() -> void:
-	if Input.is_action_pressed("interact"):
+	if Input.is_action_pressed(str(playerId, "_interact")):
 		childRayCast.set_enabled(true)
 	else: 
 		childRayCast.set_enabled(false)
