@@ -29,7 +29,9 @@ func _initialize_grid(grid: Vector2i):
 	astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	astar_grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN
 	astar_grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN
-	astar_grid.update()   
+	astar_grid.update()
+	astar_grid.fill_solid_region(astar_grid.region, false)
+	open.clear()
 
 	for x in grid.x:
 		for y in grid.y:
