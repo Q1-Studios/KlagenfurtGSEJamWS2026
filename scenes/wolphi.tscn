@@ -10,13 +10,27 @@ material = SubResource("StandardMaterial3D_y3w5i")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_glpe5"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_qfk62"]
-size = Vector3(4, 3, 14)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qfk62"]
+radius = 1.7006836
+height = 14.488892
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gdjh5"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_08uda"]
+material = SubResource("StandardMaterial3D_gdjh5")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_755td"]
+size = Vector3(10, 1, 15)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y3w5i"]
+radius = 0.6850586
+height = 2.5756836
 
 [node name="Wolphi" type="CharacterBody3D" unique_id=467078727]
 script = ExtResource("1_74e6u")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=758222175]
+[node name="Body" type="MeshInstance3D" parent="." unique_id=758222175]
 transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_74e6u")
 
@@ -26,9 +40,26 @@ shape = SubResource("CapsuleShape3D_glpe5")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=131574243]
 
-[node name="ShapeCast3D" type="ShapeCast3D" parent="." unique_id=589077767]
-shape = SubResource("BoxShape3D_qfk62")
-target_position = Vector3(0, 1, 7)
+[node name="PlayerDetectionArea" type="Area3D" parent="." unique_id=1904581960]
 
-[connection signal="child_entered_tree" from="ShapeCast3D" to="." method="_on_shape_cast_3d_child_entered_tree"]
-[connection signal="child_exiting_tree" from="ShapeCast3D" to="." method="_on_shape_cast_3d_child_exiting_tree"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetectionArea" unique_id=1835069568]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -2.729534e-07, -3.1147766)
+shape = SubResource("CapsuleShape3D_qfk62")
+
+[node name="FrontIndicator" type="MeshInstance3D" parent="." unique_id=843848507]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, -0.98903596)
+mesh = SubResource("SphereMesh_08uda")
+
+[node name="PlayerDetectionCast" type="ShapeCast3D" parent="." unique_id=1732139219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0351454, -7.2087727)
+shape = SubResource("BoxShape3D_755td")
+
+[node name="CollisionDetectionArea" type="Area3D" parent="." unique_id=111009153]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionDetectionArea" unique_id=358830390]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -1.7181476e-09, 0.03930664)
+shape = SubResource("CapsuleShape3D_y3w5i")
+
+[connection signal="body_entered" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_entered"]
+[connection signal="body_exited" from="PlayerDetectionArea" to="." method="_on_player_detection_area_body_exited"]
+[connection signal="body_entered" from="CollisionDetectionArea" to="." method="_on_collision_detection_area_body_entered"]
