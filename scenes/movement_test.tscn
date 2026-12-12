@@ -30,7 +30,6 @@ player_number = 2
 
 [node name="Player" parent="." unique_id=564409474 instance=ExtResource("1_nyyim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5658169, -30.07846)
-player_number = null
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1306563638]
 transform = Transform3D(0.008712096, 0.9983144, -0.05738033, 0.0005007276, 0.057378147, 0.9983524, 0.9999619, -0.008726474, 3.16724e-10, 0, 37.85085, 0)

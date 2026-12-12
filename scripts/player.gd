@@ -1,22 +1,28 @@
 extends CharacterBody3D
 class_name Player
 
+@export_category("Misc")
 @export var player_number: int = 1;
-
-@onready var childRayCast = $PlayerRaycast
-
-@onready var inventory_array = []
-
 @export var active_hand: InventoryEnums.ITEMS
 
+@export_category("Movement")
+@export var movement_speed: float = 4.0
+@export var sprint_multiplier: float = 1.5
 
-const SPEED = 5.0
+@export_category("Health")
+@export var base_health: float = 100.0
+
+
+@onready var childRayCast = $PlayerRaycast
+@onready var inventory_array = []
 
 var playerId: String = str("player", player_number);
+var health: float
 
 func _ready() -> void:
 	playerId = str("player", player_number)
 	active_hand = InventoryEnums.ITEMS.EMPTY
+	health = base_health
 	#print(active_hand, " player call")
 
 func _physics_process(delta: float) -> void:
@@ -27,11 +33,11 @@ func _physics_process(delta: float) -> void:
 	var input_dir := get_input_dir()
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
+		velocity.x = direction.x * movement_speed
+		velocity.z = direction.z * movement_speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, movement_speed)
+		velocity.z = move_toward(velocity.z, 0, movement_speed)
 
 	move_and_slide()
 	get_input_Interaction()
@@ -44,6 +50,13 @@ func get_input_dir() -> Vector2:
 		str(playerId, "_left"),
 		str(playerId, "_right")
 	)
+
+func take_damage(dmg: float) -> void:
+	health = max(0, health - dmg)
+	
+	if health <= 0:
+		print("Player %s down" % playerId)
+		queue_free()
 
 func get_input_Interaction() -> void:
 	if Input.is_action_pressed(str(playerId, "_interact")):

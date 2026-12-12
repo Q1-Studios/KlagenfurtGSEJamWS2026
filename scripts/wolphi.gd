@@ -1,22 +1,36 @@
-extends CharacterBody3D
+extends Beast
 class_name Wolphi
+
+@export_category("Movement")
+@export var PATROL_SPEED: float = 2.0
+@export var CHASE_SPEED: float = 4.0
+@export var ROTATION_SPEED: float = 8.0
+
+@export_category("Attack")
+@export var DAMAGE: float = 34.0
+@export var ATTACK_RANGE: float = 2.0
+@export var ATTACK_COOLDOWN_SEC: float = 0.75
+
+@export_category("Health")
+@export var BASE_HEALTH: float = 100.0
 
 @onready var navgiation_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var player_detection_cast: ShapeCast3D = $PlayerDetectionCast
+@onready var attack_cooldown_timer: Timer = $AttackCooldown
 
 enum { PATROLLING, CHASING, ATTACKING }
-
-const PATROL_SPEED: float = 2.0
-const CHASE_SPEED: float = 4.0
-const ROTATION_SPEED = 8.0
 
 var current_state = PATROLLING
 var target_player: Player = null
 var patrol_vector: Vector3
+var health: float
 
 
 func _ready() -> void:
 	patrol_vector = get_initial_patrol_vector()
+	health = BASE_HEALTH
+	attack_cooldown_timer.one_shot = true
+	attack_cooldown_timer.start(ATTACK_COOLDOWN_SEC)
 	
 func get_initial_patrol_vector() -> Vector3:
 	var num = randi() % 100
@@ -63,6 +77,9 @@ func chase_player(delta: float) -> void:
 		current_state = PATROLLING
 		return;	
 	
+	if is_target_player_within_attack_range():
+		current_state = ATTACKING
+	
 	# Navigation
 	navgiation_agent.target_position = target_player.global_position
 	var next_nav_point = navgiation_agent.get_next_path_position()
@@ -73,11 +90,21 @@ func chase_player(delta: float) -> void:
 	move_and_slide()
 	
 func attack_player(_delta: float) -> void:
-	pass;
+	if not is_target_player_within_attack_range():
+		current_state = CHASING
+		return
+	
+	if not attack_cooldown_timer.is_stopped():
+		print("Attack cooldown active")
+		return
+	
+	print("Attacking player for %s damage" % str(DAMAGE))
+	target_player.take_damage(DAMAGE)
+	attack_cooldown_timer.start(ATTACK_COOLDOWN_SEC)
 		
 		
 func get_target_player() -> Player:
-	if not is_inside_tree() || not is_instance_valid(player_detection_cast):
+	if not is_inside_tree() or not is_instance_valid(player_detection_cast):
 		return null
 	
 	player_detection_cast.force_shapecast_update()
@@ -103,10 +130,10 @@ func get_target_player() -> Player:
 	return potential_new_target
 
 func is_target_player_visible() -> bool:
-	
-	if not target_player:
+	if not target_player or not is_instance_valid(target_player):
 		return false
 	
+	# spawn single ray cast to see if player is still visible
 	var space_state = get_world_3d().direct_space_state
 	var query = PhysicsRayQueryParameters3D.create(global_position, target_player.global_position)
 	var result = space_state.intersect_ray(query)
@@ -115,16 +142,17 @@ func is_target_player_visible() -> bool:
 		return false
 		
 	var collider = result["collider"]
-	print(str("Hit a point with ray cast: ", collider.get_class()))
-	
 	if not collider is Player:
 		return false
 		
 	return true
-		
+
+func is_target_player_within_attack_range() -> bool:
+	if not target_player or not is_instance_valid(target_player):
+		return false
 	
-
-
+	return global_position.distance_to(target_player.global_position) <= ATTACK_RANGE
+	
 func _on_collision_detection_area_body_entered(body: Node3D) -> void:
 	if current_state == PATROLLING and not body is Player:
 		patrol_vector = patrol_vector * -1
