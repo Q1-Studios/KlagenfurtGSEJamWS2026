@@ -5,10 +5,40 @@
 [ext_resource type="Script" uid="uid://pxhg12arw6bf" path="res://scripts/randomPathGenerator.gd" id="3_n1lny"]
 [ext_resource type="Texture2D" uid="uid://uul4xcgom5nk" path="res://temp/assets/texture.png" id="4_pkt4v"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_n1lny"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pkt4v"]
+frequency = 1.0
+fractal_octaves = 8
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_473ch"]
-noise = SubResource("FastNoiseLite_n1lny")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pkt4v"]
+noise = SubResource("FastNoiseLite_pkt4v")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_473ch"]
+seed = 1
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hcvvf"]
+noise = SubResource("FastNoiseLite_473ch")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hcvvf"]
+seed = 2
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1eady"]
+noise = SubResource("FastNoiseLite_hcvvf")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1eady"]
+seed = 3
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rrlup"]
+noise = SubResource("FastNoiseLite_1eady")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rrlup"]
+seed = 4
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hgngd"]
+noise = SubResource("FastNoiseLite_rrlup")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i8uyg"]
 resource_name = "golf"
@@ -862,7 +892,12 @@ metadata/_editor_source_scene = "res://temp/MeshLibrary_Source.tscn"
 
 [node name="MapGeneration" type="Node3D" unique_id=459850394]
 script = ExtResource("1_8d08q")
-terrain_nose_texture = SubResource("NoiseTexture2D_473ch")
+terrain_noise_texture = SubResource("NoiseTexture2D_pkt4v")
+rock_noise_texture = SubResource("NoiseTexture2D_hcvvf")
+wood_noise_texture = SubResource("NoiseTexture2D_1eady")
+bush_noise_texture = SubResource("NoiseTexture2D_rrlup")
+healing_noise_texture = SubResource("NoiseTexture2D_hgngd")
+replace = true
 
 [node name="Player2" parent="." unique_id=966253049 instance=ExtResource("1_q2sho")]
 player_number = 2
