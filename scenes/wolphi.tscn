@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dgo4dfuxthtdb"]
+
+[ext_resource type="Script" uid="uid://1caop5duijju" path="res://scripts/wolphi.gd" id="1_74e6u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y3w5i"]
+albedo_color = Color(0.32, 0.32, 0.32, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_74e6u"]
+material = SubResource("StandardMaterial3D_y3w5i")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_glpe5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qfk62"]
+size = Vector3(4, 3, 14)
+
+[node name="Wolphi" type="CharacterBody3D" unique_id=467078727]
+script = ExtResource("1_74e6u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=758222175]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_74e6u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1173313332]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_glpe5")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=131574243]
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="." unique_id=589077767]
+shape = SubResource("BoxShape3D_qfk62")
+target_position = Vector3(0, 1, 7)
+
+[connection signal="child_entered_tree" from="ShapeCast3D" to="." method="_on_shape_cast_3d_child_entered_tree"]
+[connection signal="child_exiting_tree" from="ShapeCast3D" to="." method="_on_shape_cast_3d_child_exiting_tree"]
